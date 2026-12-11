@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasbih Counter Online – Free Digital Tasbeeh Counter</title>
+<meta name="description" content="Free online tasbih counter (digital tasbeeh). Count SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illallah and Astaghfirullah with targets of 33, 99, 100, 500 or 1000. No sign-up needed, works on any phone, and saves your count automatically.">
+<meta name="keywords" content="tasbih counter, tasbeeh counter, digital tasbih, online tasbih counter, dhikr counter, tasbih counter online, subhanallah counter, islamic prayer counter, digital tasbeeh, zikr counter">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://surahdua57-ai.github.io/tasbih-counter/">
+<meta property="og:title" content="Tasbih Counter Online – Free Digital Tasbeeh Counter">
+<meta property="og:description" content="Count your dhikr with a free digital tasbih. Targets 33, 99, 100, 500 and 1000. Saves your count, works on any phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://surahdua57-ai.github.io/tasbih-counter/">
+<meta name="theme-color" content="#2e6f40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tasbih Counter Online",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free online tasbih counter (digital tasbeeh) for counting dhikr: SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illallah and Astaghfirullah, with targets of 33, 99, 100, 500 and 1000."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is using a digital tasbih counter allowed in Islam?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Counting dhikr with beads, fingers or a digital counter is permitted by the vast majority of scholars. The Prophet Muhammad (peace be upon him) was seen counting tasbih on his fingers, and his wives used date stones and pebbles to count. A digital counter simply makes counting easier and more accurate; what matters is the sincerity of the heart." } },
+    { "@type": "Question", "name": "How many times should I say SubhanAllah after prayer?", "acceptedAnswer": { "@type": "Answer", "text": "After each obligatory prayer, the Sunnah is to say SubhanAllah 33 times, Alhamdulillah 33 times and Allahu Akbar 33 times, making 99, and then complete 100 with La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir. This is reported in Sahih Muslim (597), and the reward is the forgiveness of sins even if they are as much as the foam of the sea." } },
+    { "@type": "Question", "name": "Can I use this tasbih counter on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. This tasbih counter works on any phone, tablet or computer. Just open the page in your browser and tap the big button. It is mobile-friendly, needs no app installation and no sign-up." } },
+    { "@type": "Question", "name": "Does the counter save my count if I close the page?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your counts are saved automatically in your browser (localStorage), so if you refresh the page or close it and come back later, your total count, today's count and each dhikr's count are all still there. Use the reset button only when you want to start over." } },
+    { "@type": "Question", "name": "What is the best dhikr to recite daily?", "acceptedAnswer": { "@type": "Answer", "text": "The Prophet (peace be upon him) said the best remembrance is La ilaha illallah, and the best supplication is Alhamdulillah (Jami' at-Tirmidhi). A simple daily routine is: SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each after every prayer, Astaghfirullah 100 times in the morning and evening, and La ilaha illallah throughout the day." } },
+    { "@type": "Question", "name": "What does the word tasbih mean?", "acceptedAnswer": { "@type": "Answer", "text": "Tasbih comes from the Arabic root s-b-h, meaning to declare Allah free from every imperfection. Saying SubhanAllah (Glory be to Allah) is the tasbih itself, and the beads or counter used to count it are also called a tasbih or tasbeeh. Dhikr is the wider word for all remembrance of Allah." } }
+  ]
+}
+</script>
+<style>
+:root{
+  --green:#2e6f40; --green-dark:#235732; --green-light:#eaf2ec; --green-mid:#dfeee3;
+  --cream:#f7f4ec; --white:#ffffff; --ink:#22301f; --muted:#5c6b5a; --gold:#c9a227;
+  --border:#d8e7dc; --shadow:0 10px 30px rgba(46,111,64,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.7; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+header.site{ text-align:center; padding:34px 16px 8px; }
+header.site .bismillah{ font-family:'Amiri',serif; font-size:1.5rem; color:var(--green); direction:rtl; line-height:1.8; }
+header.site .tag{ display:inline-block; margin-top:10px; background:var(--green); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:5px 14px; border-radius:999px; }
+
+/* ---------- Tool card ---------- */
+.tool{
+  background:var(--white); border:1px solid var(--border); border-radius:26px;
+  box-shadow:var(--shadow); padding:28px 20px 30px; margin-top:22px; text-align:center;
+}
+.tool h1{ font-size:clamp(1.5rem,5.5vw,2rem); font-weight:800; color:var(--green-dark); line-height:1.3; }
+.tool .subtitle{ color:var(--muted); font-size:15px; margin:6px auto 0; max-width:480px; }
+
+/* Dhikr selector */
+.dhikr-pills{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:22px 0 6px; }
+.pill{
+  border:2px solid var(--border); background:#fff; color:var(--green-dark);
+  font:inherit; font-size:13.5px; font-weight:600; padding:8px 14px; border-radius:999px;
+  cursor:pointer; transition:all .18s;
+}
+.pill:hover{ border-color:var(--green); }
+.pill.active{ background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 6px 16px rgba(46,111,64,.25); }
+.pill .cnt{ font-weight:800; color:var(--gold); margin-left:4px; }
+.pill.active .cnt{ color:#ffe9a8; }
+
+.phrase{ margin:14px 0 4px; }
+.phrase .ar{ font-family:'Amiri',serif; font-size:clamp(1.9rem,8vw,2.6rem); color:var(--green-dark); line-height:1.7; direction:rtl; }
+.phrase .en{ font-size:15px; font-weight:700; color:var(--green); }
+.phrase .meaning{ font-size:13.5px; color:var(--muted); font-style:italic; }
+
+/* Target presets */
+.targets{ margin:20px 0 4px; }
+.targets .lbl{ font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+.target-row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
+.target-btn{
+  border:2px solid var(--border); background:var(--green-light); color:var(--green-dark);
+  font:inherit; font-size:14px; font-weight:700; padding:8px 16px; border-radius:12px; cursor:pointer; transition:all .18s;
+}
+.target-btn:hover{ border-color:var(--green); }
+.target-btn.active{ background:var(--green); border-color:var(--green); color:#fff; }
+.custom-target{ display:flex; gap:8px; justify-content:center; align-items:center; margin-top:10px; flex-wrap:wrap; }
+.custom-target input{
+  width:120px; padding:9px 12px; border:2px solid var(--border); border-radius:12px;
+  font:inherit; font-size:14px; text-align:center; outline:none; color:var(--ink);
+}
+.custom-target input:focus{ border-color:var(--green); }
+.custom-target button{
+  border:none; background:var(--green); color:#fff; font:inherit; font-size:14px; font-weight:700;
+  padding:10px 18px; border-radius:12px; cursor:pointer;
+}
+.custom-target button:hover{ background:var(--green-dark); }
+
+/* Ring + tap button */
+.ring-wrap{ position:relative; width:300px; height:300px; margin:26px auto 6px; }
+.ring-wrap svg.ring{ position:absolute; inset:0; transform:rotate(-90deg); }
+.ring-bg{ fill:none; stroke:var(--green-mid); stroke-width:12; }
+.ring-fg{ fill:none; stroke:var(--green); stroke-width:12; stroke-linecap:round; transition:stroke-dashoffset .25s ease; }
+.tap-btn{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:216px; height:216px; border-radius:50%; border:none; cursor:pointer;
+  background:radial-gradient(circle at 35% 30%, #3f8a57, var(--green) 55%, var(--green-dark));
+  color:#fff; box-shadow:0 14px 30px rgba(46,111,64,.35), inset 0 2px 0 rgba(255,255,255,.25);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font:inherit; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease, box-shadow .15s ease;
+}
+.tap-btn:active{ transform:translate(-50%,-50%) scale(.95); box-shadow:0 8px 20px rgba(46,111,64,.35); }
+.tap-btn.pop{ animation:pop .18s ease; }
+@keyframes pop{ 0%{transform:translate(-50%,-50%) scale(1)} 40%{transform:translate(-50%,-50%) scale(.93)} 100%{transform:translate(-50%,-50%) scale(1)} }
+.tap-btn .count{ font-size:clamp(3rem,14vw,4rem); font-weight:800; line-height:1; }
+.tap-btn .of{ font-size:14px; font-weight:600; opacity:.9; }
+.tap-btn .tap-hint{ font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; opacity:.75; margin-top:6px; }
+.float-plus{
+  position:absolute; color:var(--green); font-weight:800; font-size:20px; pointer-events:none;
+  animation:floatUp .8s ease-out forwards; z-index:5;
+}
+@keyframes floatUp{ 0%{opacity:1; transform:translateY(0)} 100%{opacity:0; transform:translateY(-46px)} }
+
+.round-line{ font-size:14px; color:var(--muted); margin-top:4px; }
+.round-line b{ color:var(--green-dark); }
+
+/* Stats */
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px; }
+.stat{ background:var(--green-light); border:1px solid var(--border); border-radius:16px; padding:14px 8px; }
+.stat .num{ font-size:1.45rem; font-weight:800; color:var(--green-dark); line-height:1.2; }
+.stat .lbl{ font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+
+/* Controls */
+.controls{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px; }
+.toggle{
+  display:inline-flex; align-items:center; gap:8px; border:2px solid var(--border); background:#fff;
+  font:inherit; font-size:14px; font-weight:600; color:var(--green-dark); padding:9px 16px; border-radius:999px; cursor:pointer;
+}
+.toggle .dot{ width:10px; height:10px; border-radius:50%; background:#c3cfc6; }
+.toggle.on{ border-color:var(--green); background:var(--green-light); }
+.toggle.on .dot{ background:var(--green); }
+.btn-reset{
+  border:2px solid #e3c8c8; background:#fdf6f6; color:#a33; font:inherit; font-size:14px; font-weight:700;
+  padding:9px 18px; border-radius:999px; cursor:pointer;
+}
+.btn-reset:hover{ background:#fbecec; }
+.saved-note{ font-size:12.5px; color:var(--muted); margin-top:14px; }
+
+/* ---------- Article ---------- */
+.article{ background:var(--white); border:1px solid var(--border); border-radius:26px; box-shadow:var(--shadow); padding:30px 24px; margin-top:28px; }
+.article h2{ font-size:1.45rem; font-weight:800; color:var(--green-dark); margin:26px 0 10px; line-height:1.35; }
+.article h2:first-child{ margin-top:0; }
+.article h3{ font-size:1.12rem; font-weight:700; color:var(--green-dark); margin:18px 0 6px; }
+.article p{ margin-bottom:12px; }
+.article ul,.article ol{ margin:0 0 12px 22px; }
+.article li{ margin-bottom:6px; }
+.article blockquote{
+  background:var(--green-light); border-left:4px solid var(--green); border-radius:0 14px 14px 0;
+  padding:14px 18px; margin:16px 0; font-style:italic; color:var(--green-dark);
+}
+.article blockquote cite{ display:block; margin-top:6px; font-style:normal; font-size:13px; color:var(--green); font-weight:700; }
+.faq details{ background:var(--green-light); border:1px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; }
+.faq summary{ cursor:pointer; padding:15px 18px; font-weight:700; color:var(--green-dark); font-size:15.5px; list-style:none; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq .ans{ padding:0 18px 16px; font-size:15px; color:var(--ink); }
+footer.site{ text-align:center; color:var(--muted); font-size:13px; padding:26px 16px 8px; }
+footer.site a{ color:var(--green); font-weight:600; text-decoration:none; }
+
+/* ---------- Modals ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(20,40,25,.55); display:none; align-items:center; justify-content:center;
+  padding:20px; z-index:50;
+}
+.modal-overlay.open{ display:flex; }
+.modal{ background:#fff; border-radius:22px; max-width:420px; width:100%; padding:28px 24px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.25); }
+.modal h3{ font-size:1.35rem; color:var(--green-dark); margin-bottom:8px; }
+.modal p{ color:var(--muted); font-size:15px; margin-bottom:20px; }
+.modal .ar-big{ font-family:'Amiri',serif; font-size:1.8rem; color:var(--green); direction:rtl; line-height:1.7; margin-bottom:6px; }
+.modal-actions{ display:flex; flex-direction:column; gap:10px; }
+.modal-actions button{
+  font:inherit; font-size:15px; font-weight:700; padding:13px 18px; border-radius:12px; cursor:pointer; border:none;
+}
+.btn-primary{ background:var(--green); color:#fff; }
+.btn-primary:hover{ background:var(--green-dark); }
+.btn-secondary{ background:var(--green-light); color:var(--green-dark); }
+.btn-danger{ background:#fdf0f0; color:#a33; border:2px solid #e3c8c8; }
+.btn-ghost{ background:#fff; color:var(--muted); }
+
+@media (max-width:480px){
+  .tool{ padding:22px 14px 26px; }
+  .ring-wrap{ width:270px; height:270px; }
+  .tap-btn{ width:192px; height:192px; }
+  .stats{ gap:8px; }
+  .stat .num{ font-size:1.2rem; }
+  .article{ padding:24px 18px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <span class="tag">Free &middot; No Sign-up &middot; Works on Any Phone</span>
+  </header>
+
+  <main>
+    <!-- ================= TOOL ================= -->
+    <section class="tool" aria-label="Tasbih counter tool">
+      <h1>Tasbih Counter Online</h1>
+      <p class="subtitle">Free Digital Tasbeeh Counter — tap to count your dhikr, set a target, and keep your count safe.</p>
+
+      <div class="dhikr-pills" id="dhikrPills" role="tablist" aria-label="Choose dhikr"></div>
+
+      <div class="phrase">
+        <div class="ar" id="phraseAr" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ</div>
+        <div class="en" id="phraseEn">SubhanAllah</div>
+        <div class="meaning" id="phraseMeaning">Glory be to Allah</div>
+      </div>
+
+      <div class="targets">
+        <div class="lbl">Target</div>
+        <div class="target-row" id="targetRow"></div>
+        <div class="custom-target">
+          <label for="customTarget" style="font-size:13.5px;color:var(--muted);font-weight:600">Custom target</label>
+          <input type="number" id="customTarget" min="1" max="100000" placeholder="e.g. 1000" inputmode="numeric">
+          <button type="button" id="setTargetBtn">Set Target</button>
+        </div>
+      </div>
+
+      <div class="ring-wrap" id="ringWrap">
+        <svg class="ring" width="300" height="300" viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="ring-bg" cx="150" cy="150" r="132"></circle>
+          <circle class="ring-fg" id="ringFg" cx="150" cy="150" r="132"></circle>
+        </svg>
+        <button type="button" class="tap-btn" id="tapBtn" aria-label="Tap to count one dhikr">
+          <span class="count" id="countNum">0</span>
+          <span class="of" id="countOf">of 33</span>
+          <span class="tap-hint">Tap to count</span>
+        </button>
+      </div>
+
+      <p class="round-line" id="roundLine">Round <b>0</b> of 33 completed &middot; <b>0</b> total for this dhikr</p>
+
+      <div class="stats">
+        <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total Count</div></div>
+        <div class="stat"><div class="num" id="statToday">0</div><div class="lbl">Today</div></div>
+        <div class="stat"><div class="num" id="statRounds">0</div><div class="lbl">Rounds Done</div></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="toggle on" id="soundToggle" aria-pressed="true"><span class="dot"></span>Sound</button>
+        <button type="button" class="toggle on" id="vibrateToggle" aria-pressed="true"><span class="dot"></span>Vibration</button>
+        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+      </div>
+      <p class="saved-note">Your count is saved automatically in this browser — refresh the page and it is still here.</p>
+    </section>
+
+    <!-- ================= SEO ARTICLE ================= -->
+    <article class="article">
+      <h2>What Is a Tasbih (Tasbeeh)?</h2>
+      <p>A <strong>tasbih</strong> (also spelled <em>tasbeeh</em>) is the act of glorifying Allah by saying <strong>SubhanAllah</strong> — “Glory be to Allah”. The word comes from the Arabic root <em>s-b-h</em>, which means to declare Allah free from every imperfection and fault. Over time, the same word came to describe the string of prayer beads used to keep count, and today it also describes any tool — including a digital tasbih counter like this one — that helps a believer count their remembrance.</p>
+      <p>Counting is not an end in itself. The beads, the fingers and the counter are only helpers. The real purpose of a tasbih is the <strong>dhikr</strong> itself: the remembrance of Allah with the tongue and the heart. When a Muslim sits after prayer and repeats SubhanAllah, Alhamdulillah and Allahu Akbar, the counting simply keeps the mind focused so the words do not drift away.</p>
+
+      <h2>Why Muslims Count Dhikr — The Benefits of Dhikr</h2>
+      <p>Allah says in the Qur’an: <em>“Verily, in the remembrance of Allah do hearts find rest.”</em> (Qur’an 13:28). Dhikr is one of the easiest and most rewarding acts of worship: it needs no wudu in most cases, no special place, and no money — only a few moments and a sincere heart. The Prophet Muhammad (peace be upon him) said that the people who remember Allah much will be the foremost on the Day of Judgement, and he described dhikr as the best of deeds, the purest in the sight of Allah, and better than spending gold and silver.</p>
+      <p>The benefits of regular dhikr are both spiritual and practical. Spiritually, it keeps the heart connected to Allah, washes away sins, and builds a habit of gratitude. Practically, it calms the mind: many people find that a few minutes of slow, counted tasbih after Fajr or before sleep lowers stress, improves focus, and gives the day a peaceful rhythm. Counting to a fixed target — 33, 99 or 100 — turns a vague intention into a clear, achievable daily goal.</p>
+
+      <h2>How to Use This Tasbih Counter</h2>
+      <p>Using this free online tasbih counter is simple:</p>
+      <ol>
+        <li><strong>Choose a dhikr.</strong> Tap one of the five phrases at the top: SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illallah or Astaghfirullah. Each phrase keeps its own separate count, so you can move between them without losing your place.</li>
+        <li><strong>Pick a target.</strong> Choose 33, 99, 100, 500 or 1000, or type any custom target you like. The green ring around the button shows your progress toward the target.</li>
+        <li><strong>Tap the big button.</strong> Every tap adds one. A soft beep and a gentle vibration (both can be switched off) confirm each count.</li>
+        <li><strong>Finish a round.</strong> When you reach your target, a message appears. You can keep counting into the next round or switch to the next dhikr.</li>
+        <li><strong>Come back any time.</strong> Your total count and today’s count are saved automatically in your browser, even if you close the page.</li>
+      </ol>
+      <p>The counter works on phones, tablets and computers, needs no app download and no account. You can use it after prayer, on a walk, while commuting, or during a quiet moment at home.</p>
+
+      <h2>The 33 and 99 Counts After Every Prayer</h2>
+      <p>The most famous counting practice in Islam is the dhikr after the five daily prayers. Abu Hurayrah (may Allah be pleased with him) reported that the Prophet (peace be upon him) said:</p>
+      <blockquote>
+        “Whoever glorifies Allah (says SubhanAllah) 33 times after every prayer, praises Allah (says Alhamdulillah) 33 times, and extols Allah (says Allahu Akbar) 33 times, making 99 in all, then says to complete 100: <em>‘La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ‘ala kulli shay’in qadir’</em> — his sins will be forgiven, even if they are as much as the foam of the sea.”
+        <cite>— Sahih Muslim 597</cite>
+      </blockquote>
+      <p>This is why the <strong>33</strong> target is the default in this counter, and why so many Muslims keep a tasbih in their pocket after Salah. Three rounds of 33 — one for each phrase — take only two or three minutes, yet the reward described in the hadith is enormous. If you use this counter after each prayer, five rounds a day add up to 495 counted dhikrs, plus the 100th completion phrase.</p>
+      <p>Another beloved daily practice is saying <strong>Astaghfirullah 100 times</strong> in the morning and evening. The Prophet (peace be upon him) said: “I seek Allah’s forgiveness and turn to Him in repentance more than seventy times a day.” (Sahih al-Bukhari). Set the target to 100, choose Astaghfirullah, and the ring will carry you to the end.</p>
+
+      <h2>Tasbih in Daily Life</h2>
+      <p>Dhikr is not only for the prayer mat. The Companions would remember Allah while walking to the market, working in the fields and sitting with their families. A digital counter fits that life perfectly: a few taps while waiting for a bus, a round of 33 while the kettle boils, a hundred Astaghfirullah before sleep. Small counts done every day beat large counts done once and forgotten.</p>
+      <p>Parents often use a tasbih counter to teach children dhikr — the big button, the growing number and the completion message make it feel like a game with a real reward. Many people also set a daily goal, such as 1,000 dhikrs a day, and watch the “Today” total grow. Whatever your routine, the key is consistency: as the Prophet (peace be upon him) said, the most beloved deeds to Allah are the most consistent, even if they are small.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is using a digital tasbih counter allowed in Islam?</summary>
+          <div class="ans">Yes. Counting dhikr with beads, fingers or a digital counter is permitted by the vast majority of scholars. The Prophet Muhammad (peace be upon him) was seen counting tasbih on his fingers, and his wives used date stones and pebbles to count. A digital counter simply makes counting easier and more accurate; what matters is the sincerity of the heart.</div>
+        </details>
+        <details>
+          <summary>How many times should I say SubhanAllah after prayer?</summary>
+          <div class="ans">After each obligatory prayer, the Sunnah is to say SubhanAllah 33 times, Alhamdulillah 33 times and Allahu Akbar 33 times, making 99, and then complete 100 with “La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ‘ala kulli shay’in qadir.” This is reported in Sahih Muslim (597), and the reward is the forgiveness of sins even if they are as much as the foam of the sea.</div>
+        </details>
+        <details>
+          <summary>Can I use this tasbih counter on my phone?</summary>
+          <div class="ans">Yes. This tasbih counter works on any phone, tablet or computer. Just open the page in your browser and tap the big button. It is mobile-friendly, needs no app installation and no sign-up.</div>
+        </details>
+        <details>
+          <summary>Does the counter save my count if I close the page?</summary>
+          <div class="ans">Yes. Your counts are saved automatically in your browser (localStorage), so if you refresh the page or close it and come back later, your total count, today’s count and each dhikr’s count are all still there. Use the reset button only when you want to start over.</div>
+        </details>
+        <details>
+          <summary>What is the best dhikr to recite daily?</summary>
+          <div class="ans">The Prophet (peace be upon him) said the best remembrance is La ilaha illallah, and the best supplication is Alhamdulillah (Jami‘ at-Tirmidhi). A simple daily routine is: SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each after every prayer, Astaghfirullah 100 times in the morning and evening, and La ilaha illallah throughout the day.</div>
+        </details>
+        <details>
+          <summary>What does the word tasbih mean?</summary>
+          <div class="ans">Tasbih comes from the Arabic root s-b-h, meaning to declare Allah free from every imperfection. Saying SubhanAllah (Glory be to Allah) is the tasbih itself, and the beads or counter used to count it are also called a tasbih or tasbeeh. Dhikr is the wider word for all remembrance of Allah.</div>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p>Tasbih Counter Online — a free digital tasbeeh for every Muslim. <a href="https://surahdua57-ai.github.io/tasbih-counter/">surahdua57-ai.github.io/tasbih-counter</a></p>
+    <p>Counts are stored only in your own browser. No account, no tracking.</p>
+  </footer>
+</div>
+
+<!-- Completion modal -->
+<div class="modal-overlay" id="completeModal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+  <div class="modal">
+    <h3 id="completeTitle">MashaAllah — Target Reached!</h3>
+    <div class="ar-big" id="completeAr" lang="ar" dir="rtl"></div>
+    <p id="completeText"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="nextDhikrBtn">Next Dhikr</button>
+      <button type="button" class="btn-secondary" id="keepCountingBtn">Keep Counting</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reset modal -->
+<div class="modal-overlay" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal">
+    <h3 id="resetTitle">Reset Counts?</h3>
+    <p>Choose what to reset. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="resetCurrentBtn">Reset This Dhikr Only</button>
+      <button type="button" class="btn-danger" id="resetAllBtn">Reset Everything</button>
+      <button type="button" class="btn-ghost" id="resetCancelBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* __PURE_START__ */
+function todayKey(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function roundProgress(count, target){ if (target <= 0) return 0; var r = count % target; if (count > 0 && r === 0) return 1; return r / target; }
+function roundCount(count, target){ if (target <= 0) return count; var r = count % target; if (count > 0 && r === 0) return target; return r; }
+function roundsDone(count, target){ if (target <= 0) return 0; return Math.floor(count / target); }
+function isTargetReached(count, target){ return count > 0 && target > 0 && count % target === 0; }
+function sumCounts(counts){ var s = 0; for (var k in counts) { if (Object.prototype.hasOwnProperty.call(counts, k)) s += counts[k] || 0; } return s; }
+/* __PURE_END__ */
+
+var DHIKRS = [
+  { id: 'subhanallah',    ar: 'سُبْحَانَ اللَّهِ',        en: 'SubhanAllah',      meaning: 'Glory be to Allah' },
+  { id: 'alhamdulillah',  ar: 'الْحَمْدُ لِلَّهِ',         en: 'Alhamdulillah',    meaning: 'All praise is due to Allah' },
+  { id: 'allahuakbar',    ar: 'اللَّهُ أَكْبَرُ',          en: 'Allahu Akbar',     meaning: 'Allah is the Greatest' },
+  { id: 'lailahaillallah', ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ', en: 'La ilaha illallah', meaning: 'There is no god but Allah' },
+  { id: 'astaghfirullah', ar: 'أَسْتَغْفِرُ اللَّهَ',      en: 'Astaghfirullah',   meaning: 'I seek forgiveness from Allah' }
+];
+var TARGET_PRESETS = [33, 99, 100, 500, 1000];
+var STORE_KEY = 'tasbihCounterV1';
+var RING_C = 2 * Math.PI * 132; /* circumference for r=132 */
+
+var state = loadState();
+
+function defaultState(){
+  var counts = {};
+  DHIKRS.forEach(function(d){ counts[d.id] = 0; });
+  return {
+    counts: counts,
+    current: 'subhanallah',
+    target: 33,
+    sound: true,
+    vibrate: true,
+    today: { date: todayKey(new Date()), count: 0 }
+  };
+}
+
+function loadState(){
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    var s = JSON.parse(raw);
+    var base = defaultState();
+    if (!s || typeof s !== 'object') return base;
+    DHIKRS.forEach(function(d){ if (typeof s.counts !== 'object' || typeof s.counts[d.id] !== 'number' || s.counts[d.id] < 0) { if (s.counts) s.counts[d.id] = 0; } });
+    if (!s.counts) s.counts = base.counts;
+    if (DHIKRS.map(function(d){ return d.id; }).indexOf(s.current) === -1) s.current = 'subhanallah';
+    if (typeof s.target !== 'number' || s.target < 1 || s.target > 100000) s.target = 33;
+    if (typeof s.sound !== 'boolean') s.sound = true;
+    if (typeof s.vibrate !== 'boolean') s.vibrate = true;
+    if (!s.today || typeof s.today !== 'object') s.today = base.today;
+    /* New day: today's count restarts, lifetime counts stay. */
+    if (s.today.date !== todayKey(new Date())) s.today = { date: todayKey(new Date()), count: 0 };
+    return s;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: counting still works in memory */ }
+}
+
+/* ---------- Audio (WebAudio beep, no files) ---------- */
+var audioCtx = null;
+function beep(freq, dur, vol, delay){
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var t = audioCtx.currentTime + (delay || 0);
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  } catch (e) { /* audio not supported */ }
+}
+function tapSound(){ beep(880, 0.07, 0.06, 0); }
+function completeSound(){ beep(660, 0.14, 0.09, 0); beep(880, 0.2, 0.09, 0.12); beep(1320, 0.28, 0.07, 0.26); }
+function vibrate(pattern){
+  if (!state.vibrate) return;
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* no vibration support */ }
+}
+
+/* ---------- DOM refs ---------- */
+var $ = function(id){ return document.getElementById(id); };
+var tapBtn = $('tapBtn'), countNum = $('countNum'), countOf = $('countOf'),
+    ringFg = $('ringFg'), roundLine = $('roundLine'),
+    statTotal = $('statTotal'), statToday = $('statToday'), statRounds = $('statRounds'),
+    phraseAr = $('phraseAr'), phraseEn = $('phraseEn'), phraseMeaning = $('phraseMeaning');
+
+/* ---------- Build dhikr pills + target buttons ---------- */
+DHIKRS.forEach(function(d){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pill';
+  b.setAttribute('role', 'tab');
+  b.dataset.dhikr = d.id;
+  b.innerHTML = d.en + ' <span class="cnt" id="pillCnt-' + d.id + '">0</span>';
+  b.addEventListener('click', function(){ selectDhikr(d.id); });
+  $('dhikrPills').appendChild(b);
+});
+
+TARGET_PRESETS.forEach(function(t){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'target-btn';
+  b.dataset.target = t;
+  b.textContent = t;
+  b.addEventListener('click', function(){ setTarget(t); });
+  $('targetRow').appendChild(b);
+});
+
+function currentDhikr(){
+  for (var i = 0; i < DHIKRS.length; i++) if (DHIKRS[i].id === state.current) return DHIKRS[i];
+  return DHIKRS[0];
+}
+
+function selectDhikr(id){
+  state.current = id;
+  saveState();
+  render();
+}
+
+function setTarget(t){
+  t = parseInt(t, 10);
+  if (isNaN(t) || t < 1 || t > 100000) return;
+  state.target = t;
+  $('customTarget').value = '';
+  saveState();
+  render();
+}
+
+$('setTargetBtn').addEventListener('click', function(){
+  var v = parseInt($('customTarget').value, 10);
+  if (isNaN(v) || v < 1 || v > 100000) {
+    $('customTarget').focus();
+    $('customTarget').style.borderColor = '#c0392b';
+    setTimeout(function(){ $('customTarget').style.borderColor = ''; }, 1200);
+    return;
+  }
+  setTarget(v);
+});
+$('customTarget').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') { e.preventDefault(); $('setTargetBtn').click(); }
+});
+
+/* ---------- Render ---------- */
+function render(){
+  var d = currentDhikr();
+  var count = state.counts[d.id] || 0;
+  var target = state.target;
+  var rc = roundCount(count, target);
+  var prog = roundProgress(count, target);
+  var rounds = roundsDone(count, target);
+
+  phraseAr.textContent = d.ar;
+  phraseEn.textContent = d.en;
+  phraseMeaning.textContent = d.meaning;
+
+  countNum.textContent = rc;
+  countOf.textContent = 'of ' + target;
+  ringFg.style.strokeDasharray = RING_C.toFixed(2);
+  ringFg.style.strokeDashoffset = (RING_C * (1 - prog)).toFixed(2);
+
+  roundLine.innerHTML = 'Round <b>' + rounds + '</b> of ' + target + ' completed &middot; <b>' + count + '</b> total for this dhikr';
+
+  statTotal.textContent = sumCounts(state.counts).toLocaleString('en-US');
+  statToday.textContent = (state.today.count || 0).toLocaleString('en-US');
+  statRounds.textContent = rounds;
+
+  DHIKRS.forEach(function(x){
+    var pill = document.querySelector('.pill[data-dhikr="' + x.id + '"]');
+    if (pill) pill.classList.toggle('active', x.id === state.current);
+    var c = $('pillCnt-' + x.id);
+    if (c) c.textContent = (state.counts[x.id] || 0).toLocaleString('en-US');
+  });
+  document.querySelectorAll('.target-btn').forEach(function(b){
+    b.classList.toggle('active', parseInt(b.dataset.target, 10) === target);
+  });
+
+  $('soundToggle').classList.toggle('on', !!state.sound);
+  $('soundToggle').setAttribute('aria-pressed', String(!!state.sound));
+  $('vibrateToggle').classList.toggle('on', !!state.vibrate);
+  $('vibrateToggle').setAttribute('aria-pressed', String(!!state.vibrate));
+}
+
+/* ---------- Tap ---------- */
+function floatPlus(x, y){
+  var el = document.createElement('span');
+  el.className = 'float-plus';
+  el.textContent = '+1';
+  el.style.left = (x + (Math.random() * 24 - 12)) + 'px';
+  el.style.top = (y - 10) + 'px';
+  $('ringWrap').appendChild(el);
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 850);
+}
+
+function tap(e){
+  var d = currentDhikr();
+  state.counts[d.id] = (state.counts[d.id] || 0) + 1;
+  /* Roll today's count over at midnight. */
+  if (state.today.date !== todayKey(new Date())) state.today = { date: todayKey(new Date()), count: 0 };
+  state.today.count = (state.today.count || 0) + 1;
+  saveState();
+
+  tapBtn.classList.remove('pop');
+  void tapBtn.offsetWidth; /* restart animation */
+  tapBtn.classList.add('pop');
+  tapSound();
+  vibrate(15);
+
+  if (e && e.clientX) {
+    var rect = $('ringWrap').getBoundingClientRect();
+    floatPlus(e.clientX - rect.left, e.clientY - rect.top);
+  }
+
+  render();
+
+  if (isTargetReached(state.counts[d.id], state.target)) {
+    completeSound();
+    vibrate([60, 60, 120]);
+    showComplete(d);
+  }
+}
+
+tapBtn.addEventListener('click', tap);
+/* Prevent accidental double-tap zoom on iOS: pointerdown handles the tap fast. */
+tapBtn.addEventListener('pointerdown', function(e){ e.preventDefault(); });
+
+/* ---------- Completion modal ---------- */
+function showComplete(d){
+  $('completeAr').textContent = d.ar;
+  var rounds = roundsDone(state.counts[d.id], state.target);
+  $('completeText').textContent = 'You completed ' + state.target + ' × ' + d.en + ' — round ' + rounds + ' finished. May Allah accept your dhikr.';
+  $('completeModal').classList.add('open');
+}
+function hideComplete(){ $('completeModal').classList.remove('open'); }
+$('keepCountingBtn').addEventListener('click', hideComplete);
+$('nextDhikrBtn').addEventListener('click', function(){
+  var idx = 0;
+  for (var i = 0; i < DHIKRS.length; i++) if (DHIKRS[i].id === state.current) idx = i;
+  selectDhikr(DHIKRS[(idx + 1) % DHIKRS.length].id);
+  hideComplete();
+});
+$('completeModal').addEventListener('click', function(e){ if (e.target === this) hideComplete(); });
+
+/* ---------- Reset modal ---------- */
+$('resetBtn').addEventListener('click', function(){ $('resetModal').classList.add('open'); });
+$('resetCancelBtn').addEventListener('click', function(){ $('resetModal').classList.remove('open'); });
+$('resetModal').addEventListener('click', function(e){ if (e.target === this) $('resetModal').classList.remove('open'); });
+$('resetCurrentBtn').addEventListener('click', function(){
+  state.counts[state.current] = 0;
+  saveState();
+  render();
+  $('resetModal').classList.remove('open');
+});
+$('resetAllBtn').addEventListener('click', function(){
+  var fresh = defaultState();
+  fresh.sound = state.sound;
+  fresh.vibrate = state.vibrate;
+  fresh.target = state.target;
+  fresh.current = state.current;
+  state = fresh;
+  saveState();
+  render();
+  $('resetModal').classList.remove('open');
+});
+
+/* ---------- Toggles ---------- */
+$('soundToggle').addEventListener('click', function(){
+  state.sound = !state.sound;
+  saveState();
+  render();
+  if (state.sound) tapSound();
+});
+$('vibrateToggle').addEventListener('click', function(){
+  state.vibrate = !state.vibrate;
+  saveState();
+  render();
+  if (state.vibrate) vibrate(20);
+});
+
+/* ---------- Init ---------- */
+render();
+</script>
+</body>
+</html>
