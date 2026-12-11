@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://surahdua57-ai.github.io/tasbih-counter/sitemap.xml
